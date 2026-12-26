@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+
+		<meta name="google-site-verification" content="4RUdpYCJ9BxWJZxkPuR23z-oPqJqLqi1KtDt5NSf6Ek" />
+		<title>Bart (Bartosz) Taborowski - Entrepreneur & Co-Founder of Placematic and Placematic USA</title>
+		<meta name="Description" content="I’m a technology entrepreneur and software developer passionate about building data-driven digital products and location-based solutions." />
+		<meta name="keywords" content="bart, bartosz, taborowski, taborowski.pl, taborowski.com, analizy, dane, geomarketing, gis, esri, consulting, prognozowanie, ekonometria, bankowość, oddziały, geokodowanie, ekonomia, mnc.pl/~tabek, analysis, data, forecasting, econometrics, banking, branches, geocoding, economics, location intelligence" />
+		<meta name="Robots" content="all" />
+		<link rel="canonical" href="https://taborowski.com/">
+		<link rel="Shortcut icon" href="favicon.ico" type="image/x-icon" />
+		<link rel="stylesheet" type="text/css" href="/styles.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script>
+			const WEB3FORMS_KEY = "750a4d90-ef9c-42c3-9ce6-4f5f2e7ce55dY";
+
+			$(function () {
+
+			  $("#contactform").on("submit", function(e){
+				e.preventDefault();
+
+				const name = ($("#contactname").val() || "").trim();
+				const email = ($("#email").val() || "").trim();
+				const message = ($("#message").val() || "").trim();
+				const captchaRaw = ($("#captcha").val() || "").trim().replace(",", ".");
+				const captchaOk = captchaRaw !== "" && !isNaN(captchaRaw) && Math.abs(parseFloat(captchaRaw) - 7) < 0.0001;
+
+				if (!name || !email || !message || !captchaRaw) {
+				  $("#formStatusError").text("ERROR: Fill in all fields");
+				  return;
+				}
+				if (!captchaOk) {
+				  $("#formStatusError").text("ERROR: Invalid captcha math");
+				  return;
+				}
+
+				const $btn = $(this).find('input[type="submit"]').prop("disabled", true);
+				$("#formStatusError").text("");
+
+				$.ajax({
+				  url: "https://api.web3forms.com/submit",
+				  method: "POST",
+				  contentType: "application/json",
+				  dataType: "json",
+				  data: JSON.stringify({
+					access_key: WEB3FORMS_KEY,
+					subject: "taborowski.com - new message from " + name,
+					from_name: "taborowski.com",
+					name: name,
+					email: email,
+					message: message,
+					botcheck: $("#botcheck").is(":checked")
+				  })
+				})
+				.done(function(res){
+				  if (res && res.success) {
+					$("#formStatusError").hide();
+					$("#contactform")[0].reset();
+					$("#contactform").hide();
+					$("#formStatusSuccess").text("SUCCESS: Message sent successfully");
+				  } else {
+					$("#formStatusError").text("ERROR: " + ((res && res.message) ? res.message : "Unknown server response"));
+				  }
+				})
+				.fail(function(xhr){
+				  const msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : ("HTTP " + xhr.status);
+				  $("#formStatusError").text("ERROR: Message not sent (" + msg + "). Please email hello@taborowski.com");
+				})
+				.always(function(){
+				  $btn.prop("disabled", false);
+				});
+			  });
+
+			});
+		</script>
+</head>
+<body>
+  <div class="stage">
+
+      <!-- delikatna siatka / linie jak na screenie -->
+      <div class="grid" aria-hidden="true">
+        <span class="v v1"></span>
+        <span class="v v2"></span>
+        <span class="v v3"></span>
+        <span class="v v4"></span>
+        <span class="h"></span>
+      </div>
+
+      <!-- TOP BAR -->
+      <div class="top">
+        <div class="top-left">
+          <div class="top-name">
+            <div>BART (BARTOSZ)</div>
+            <div>TABOROWSKI</div>
+          </div>
+        </div>
+
+        <div class="top-mid">
+          <div class="top-role">
+            <div class="smallcaps">Entrepreneur & Co-Founder of Placematic and Placematic USA</div>
+            <div class="muted">CEO & Co-Founder · Placematic USA · Location Intelligence SaaS · HERE Technologies Partner</div>
+          </div>
+        </div>
+
+        <div class="top-contact">
+          <div class="smallcaps">
+          	(USA) <a href="tel:+12248751929">+1.(224).875.19-29</a>
+          	 ・
+          	(PL) <a href="tel:+48507707899">+48.507.707.899</a>
+          </div>
+          <a class="top-email" href="mailto:hello@taborowski.com">hello@taborowski.com</a>
+        </div>
+
+        <div class="top-right">
+          <a class="ig" target="_blank" href="https://placematic.com" aria-label="placematic">
+          PLACEMATIC <span aria-hidden="true">↗</span></a>
+          <a class="ig" target="_blank" href="https://www.linkedin.com/in/bartosz-taborowski-9212203/" aria-label="linkedin">
+          LINKEDIN <span aria-hidden="true">↗</span></a>
+          <br>
+
+        </div>
+
+      </div>
+
+      <div class="main">
+        <div class="left">
+          <div class="left-block">
+            <p class="left-text-title">
+            	ABOUT
+            </p>
+            <p class="left-text">
+				I build location technology for companies that need more than a map.
+				<br><br>
+				I'm the CEO and Co-Founder of Placematic — a Location Intelligence SaaS company delivering spatial software and HERE Technologies location services to enterprises across logistics, retail, insurance, and telecom.
+				<br><br>
+				What that means in practice: routing APIs, address autocomplete, geocoding, delivery zone modeling, catchment analysis, market intelligence — embedded into products and operations that run at scale.
+				<br><br>
+				We're a certified HERE Technologies partner. Our platform covers 360M+ addresses across 108 countries. We deploy on-premise when data residency matters, integrate with existing BI and product stacks, and support enterprise clients with SLA 24/7.
+				<br><br>
+				Placematic USA LLC is based in Rolling Meadows, IL. I spend my time between Poland and the US — building the company, talking to clients, and making sure what we ship actually solves the problem it's supposed to solve.
+				<br><br>
+				My background is in data analytics, CRM, and business intelligence. I think in systems. I care about technology that holds up when you put real numbers through it.
+				<br><br>
+				If location infrastructure is something you're building, buying, or reconsidering — I'm the right person to talk to.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="photo-wrap">
+            <img
+              class="photo"
+              src="/photo.png"
+              alt="Bart Bartosz Taborowski Photo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="right-block">
+            <p class="left-text-title">
+            	ADDRESS
+            </p>
+			<p class="left-text">
+				Itasca, Illinois, USA
+			</p>
+
+			<div class="spacer"></div>
+
+            <p class="left-text-title">
+            	LET'S TALK
+            </p>
+
+            <p class="left-text">
+	            Evaluating location services or spatial software for your product or operations? Let's talk.
+	            <br><br>
+            </p>
+
+
+			<form id="contactform" novalidate>
+			  <table>
+				<tr><td align="left">
+				  <label for="contactname" class="contact-note">NAME</label>
+				  <input type="text" name="contactname" id="contactname" />
+				</td></tr>
+
+				<tr><td align="left">
+				  <label for="email" class="contact-note">EMAIL</label>
+				  <input type="email" name="email" id="email" />
+				</td></tr>
+
+				<tr><td align="left">
+				  <label for="message" class="contact-note">HOW CAN I HELP YOU?</label>
+				  <textarea rows="7" cols="50" name="message" id="message"></textarea>
+				</td></tr>
+
+				<tr><td align="left">
+				  <label for="captcha" class="contact-note">CAPTCHA (12,5 + 1,5) / 2 =</label>
+				  <input type="text" name="captcha" id="captcha" />
+				</td></tr>
+
+				<tr><td align="center">
+				  <input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+				  <input type="submit" value="SEND MESSAGE" />
+				  <div id="formStatusError" class="form-status-error"></div>
+				</td></tr>
+			  </table>
+			</form>
+
+			<div id="formStatusSuccess" class="form-status-success"></div>
+
+
+          </div>
+        </div>
+
+        <div class="bigtype" aria-label="Twoje imię i nazwisko">
+          <div class="bigline">BART</div>
+          <div class="bigline">TABOROWSKI</div>
+        </div>
+      </div>
+
+  </div>
+</body>
+</html>
